@@ -136,10 +136,10 @@ const BSE_MARKER = /FinInstrmId|TtlTrfVal|SC_CODE|NET_TURNOV/i;
 // BSE bhavcopies have different headers, so the caller passes the right marker.
 async function fetchViaFirecrawl(url, key, marker = NSE_MARKER) {
   try {
-    const res = await fetch('https://api.firecrawl.dev/v1/scrape', {
+    const res = await fetch('https://api.firecrawl.dev/v2/scrape', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
-      body: JSON.stringify({ url, formats: ['rawHtml'], timeout: 30000 }),
+      body: JSON.stringify({ url, formats: ['rawHtml'], timeout: 30000, maxAge: 0 }),
     });
     if (!res.ok) return null;
     const data = await res.json().catch(() => null);
